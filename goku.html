@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime World</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f7f5ff;
+    color: #24213b;
+}
+
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 2px 12px #ddd;
+}
+
+.logo {
+    color: #7048e8;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav a {
+    color: #333;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #7048e8;
+}
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(120deg,#e8ddff,#d8efff);
+}
+
+.hero h1 {
+    font-size: 45px;
+    color: #6039cf;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.search {
+    width: 90%;
+    max-width: 420px;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
+    outline: none;
+}
+
+.section {
+    padding: 45px 7%;
+}
+
+.section h2 {
+    color: #6039cf;
+    margin-bottom: 25px;
+}
+
+.anime-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px #ddd;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.card h3 {
+    padding: 12px;
+    color: #6039cf;
+}
+
+.card p {
+    padding: 0 12px 15px;
+    color: #777;
+}
+
+.about {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    line-height: 1.8;
+    box-shadow: 0 4px 12px #ddd;
+}
+
+button {
+    background: #7048e8;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 25px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #4d2cbb;
+}
+
+footer {
+    background: #29223f;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">⚡ ANIME WORLD</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#anime">Anime</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Welcome to Anime World!</h1>
+    <p>Discover legendary anime and amazing characters.</p>
+
+    <input
+        class="search"
+        type="text"
+        id="search"
+        placeholder="Search anime..."
+        oninput="searchAnime()">
+</section>
+
+<section class="section" id="anime">
+    <h2>🔥 Popular Anime</h2>
+
+    <div class="anime-container" id="animeList">
+
+        <div class="card">
+            <img src="https://placehold.co/400x500/e8dcff/5835c5?text=Goku" alt="Goku">
+            <h3>Dragon Ball</h3>
+            <p>Hero: Goku</p>
+        </div>
+
+        <div class="card">
+            <img src="https://placehold.co/400x500/dcf0ff/245a9b?text=Naruto" alt="Naruto">
+            <h3>Naruto</h3>
+            <p>Hero: Naruto Uzumaki</p>
+        </div>
+
+        <div class="card">
+            <img src="https://placehold.co/400x500/ffe3e3/b52c45?text=Tanjiro" alt="Tanjiro">
+            <h3>Demon Slayer</h3>
+            <p>Hero: Tanjiro</p>
+        </div>
+
+        <div class="card">
+            <img src="https://placehold.co/400x500/fff0cf/9b641b?text=Luffy" alt="Luffy">
+            <h3>One Piece</h3>
+            <p>Hero: Monkey D. Luffy</p>
+        </div>
+
+        <div class="card">
+            <img src="https://placehold.co/400x500/e3e8ff/384b9b?text=Gojo" alt="Gojo">
+            <h3>Jujutsu Kaisen</h3>
+            <p>Hero: Gojo Satoru</p>
+        </div>
+
+        <div class="card">
+            <img src="https://placehold.co/400x500/fce0ed/a32b67?text=Ichigo" alt="Ichigo">
+            <h3>Bleach</h3>
+            <p>Hero: Ichigo</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="about">
+    <h2>About Us</h2>
+
+    <div class="about">
+        <h3>Welcome, Anime Fans!</h3>
+        <p>
+            Anime World is a website for anime lovers.
+            Discover popular anime series and explore
+            legendary characters from different anime worlds.
+        </p>
+
+        <button onclick="showMessage()">
+            Explore Anime
+        </button>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Anime World | Made with ❤️</p>
+</footer>
+
+<script>
+function searchAnime() {
+    let input = document.getElementById("search")
+        .value.toLowerCase();
+
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(function(card) {
+        let text = card.innerText.toLowerCase();
+
+        card.style.display =
+            text.includes(input) ? "block" : "none";
+    });
+}
+
+function showMessage() {
+    alert("Welcome to Anime World! Enjoy exploring!");
+}
+</script>
+
+</body>
+</html>
